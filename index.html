@@ -223,7 +223,7 @@ var HE = {
   d41:{ma:"D4-1",ten:"Học tiếng Hàn trước (D4-1)",dong:["Tuổi: tùy trường. Top 1: sinh " + ys(2006,2008) + " (18–20 tuổi), Top 2: " + ys(2004,2008) + " (18–22 tuổi), Top 3: " + ys(2002,2008) + " (18–24 tuổi)","GPA từ 6,5 đến 7,0 tùy trường","Không cần tiếng Hàn trước, học tiếng tại trường rồi lên chuyên ngành","Đã tốt nghiệp THPT trở lên","Kỳ nhập học: tháng 3, 6, 9, 12. Trường Top 3 cần sổ đóng băng"]},
   d21:{ma:"D2-1",ten:"Cao đẳng chuyên ngành (D2-1)",dong:["Tuổi: 18–30 (sinh " + ys(1996,2008) + ")","GPA: theo từng trường","Tiếng Hàn: TOPIK 2 hoặc Sejong 2B","Đã tốt nghiệp THPT trở lên","Thời gian đào tạo: 2–3 năm","Có phỏng vấn Đại sứ quán","Kỳ nhập học: tháng 3 và tháng 9"]},
   d22:{ma:"D2-2",ten:"Đại học chuyên ngành (D2-2)",dong:["Tuổi: 18–30 (sinh " + ys(1996,2008) + ")","GPA: theo từng trường","Tiếng Hàn: TOPIK 3 trở lên","Đã tốt nghiệp THPT trở lên","Thời gian đào tạo: 4 năm","Có phỏng vấn Đại sứ quán","Kỳ nhập học: tháng 3 và tháng 9"]},
-  d23:{ma:"D2-3",ten:"Thạc sĩ (D2-3)",dong:["Tuổi: sinh " + ys(1990,2004) + " (22–36 tuổi)","Đã tốt nghiệp đại học (chính quy hoặc liên thông)","Không yêu cầu GPA; không cần tiếng Hàn đầu vào (có thể nợ TOPIK)","Kỳ nhập học: tháng 3 và tháng 9"]},
+  d23:{ma:"D2-3",ten:"Thạc sĩ (D2-3)",dong:["Diện E-visa: sinh " + ys(1987,2003) + ", tùy trường","Đã tốt nghiệp đại học (chính quy hoặc liên thông)","Không yêu cầu GPA; không cần tiếng Hàn đầu vào (có thể nợ TOPIK)","Kỳ nhập học: tháng 3 và tháng 9"]},
   d26:{ma:"D2-6",ten:"Trao đổi sinh viên (D2-6)",dong:["Tuổi: sinh " + ys(1992,2007) + " (19–34 tuổi)","GPA từ 5,5 trở lên (thang 10)","Tiếng Hàn: TOPIK 2 hoặc Sejong 2B","Học vấn không giới hạn: học 1 kỳ tại trường cao đẳng/đại học ở Việt Nam do Khải Ân chỉ định, sau đó sang Hàn","Không phỏng vấn Đại sứ quán, không cần sổ đóng băng","Chấp nhận hồ sơ đã từng trượt ở các hệ khác","Thời gian tại Hàn tối đa 36 tháng, có thể chuyển tiếp lên D2-1 / D2-2","Kỳ nhập học: tháng 3 và tháng 9"]}
 };
 var HE_HIEN = ["d41","d21","d22","d23","d26"];
@@ -234,7 +234,7 @@ var BANG_DK = [
   ["D4-1","Top 1: " + ys(2006,2008) + " (18–20t)<br>Top 2: " + ys(2004,2008) + " (18–22t)<br>Top 3: " + ys(2002,2008) + " (18–24t)","≥ 6,5–7,0<br>(theo trường)","Không cần","THPT trở lên","Kỳ T3, T6, T9, T12<br>Top 3 cần sổ đóng băng"],
   ["D2-1",ys(1996,2008) + "<br>(18–30 tuổi)","Theo trường","TOPIK 2 hoặc Sejong 2B","THPT trở lên","Phỏng vấn ĐSQ<br>Kỳ T3, T9"],
   ["D2-2",ys(1996,2008) + "<br>(18–30 tuổi)","Theo trường","TOPIK 3+","THPT trở lên","Phỏng vấn ĐSQ<br>Kỳ T3, T9"],
-  ["D2-3<br>Thạc sĩ",ys(1990,2004) + "<br>(22–36 tuổi)","Không yêu cầu","Không cần<br>(nợ được)","Tốt nghiệp ĐH","Kỳ T3, T9"],
+  ["D2-3<br>Thạc sĩ","E-visa: " + ys(1987,2003) + "<br>(tùy trường)","Không yêu cầu","Không cần<br>(nợ được)","Tốt nghiệp ĐH","Kỳ T3, T9"],
   ["D2-6",ys(1992,2007) + "<br>(19–34 tuổi)","≥ 5,5","TOPIK 2 hoặc Sejong 2B","Không giới hạn<br>(Khải Ân chỉ định trường học 1 kỳ)","Kỳ T3, T9 · Không phỏng vấn<br>Không sổ đóng băng<br>Chấp nhận hồ sơ đã trượt"]
 ];
 
@@ -275,7 +275,7 @@ function phanTich(h){
     if ((m === "d21" || m === "d22") && (tuoi < 18 || tuoi > 30)) l.push("tuổi cần từ 18 đến 30");
     if (m === "d21" && topik < 2) l.push("thiếu TOPIK 2 hoặc Sejong 2B");
     if (m === "d22" && topik < 3) l.push("thiếu TOPIK 3 trở lên");
-    if (m === "d23" && (tuoi < 22 || tuoi > 36)) l.push("cần sinh năm " + ys(1990,2004));
+    if (m === "d23" && (tuoi < 23 || tuoi > 39)) l.push("diện E-visa cần sinh năm " + ys(1987,2003) + ", tùy trường");
     if (m === "d23" && h.hocvan !== "dh") l.push("yêu cầu tốt nghiệp Đại học");
     if (m === "d26" && (tuoi < 19 || tuoi > 34)) l.push("cần sinh năm " + ys(1992,2007));
     if (m === "d26" && h.gpa < 5.5) l.push("cần GPA từ 5,5");
